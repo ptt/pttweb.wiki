@@ -25,3 +25,5 @@ go get -u -t -f github.com/ptt/pttweb/...
 
 ## 大功告成
 接下來就要去找 template file，這個 ptt 站方沒有公告我也沒有 QQ
+
+## 參考 [https://wiki.gslin.org/index.php?title=PttWeb&variant=zh-tw](https://wiki.gslin.org/index.php?title=PttWeb&variant=zh-tw)
