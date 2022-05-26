@@ -27,7 +27,7 @@ ipcrm -S 0x000007da
 
 ## 環境變數
 需要在環境變數設置，可以寫在 .bashrc 裡面或是邊一時再手動加上環境變數
-``` 
+``` bash
 sudo -iu webapp  ## webapp user, 可以跟 bbs/nginx user 不同
 export GO111MODULE=on
 export GOPATH=$HOME/go
@@ -35,7 +35,7 @@ export PATH=${GOPATH}/bin:${PATH}
 ```
 
 ## 安裝 Golang 相依套件
-```
+```bash
 go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.28
 go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.2
 ```
@@ -53,7 +53,7 @@ git apply ../pr18.patch
 
 ## 安裝
 照著 patch 過後的 README.md 指示安裝:
-```
+```bash
 cd proto
 make
 ../
@@ -63,6 +63,7 @@ go build
 ## 安裝 template 和 `config.json`、其餘事項
 - template 請參考: <https://github.com/PichuChen/pttweb/tree/master/templates>
 - config.json 請參考: <https://github.com/chhsiao1981/imagepttweb/blob/main/docs/config.json.tmpl>
+- 執行指令: `./pttweb -conf config.json`
 - 仍有些細節要修改，to be documented，但大致上動得了，或是看錯誤訊息改一下 config 就能動的那種
 - 就跟其他 webapp 一樣，前面建議再掛個 nginx reverse proxy 擋一下
 
