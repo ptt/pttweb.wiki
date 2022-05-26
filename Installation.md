@@ -1,5 +1,3 @@
-# Installation
-
 ## 相依
 首先要安裝 go 版本最少要 1.11
 [install golang](https://www.google.com/search?q=ubuntu+install+golang)
