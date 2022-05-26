@@ -45,7 +45,7 @@ go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.2
 ```bash
 git clone https://github.com/ptt/pttweb.git
 ```
-- 採用 #18 的 patch，簡化安裝程序
+- 採用 [#18](https://github.com/ptt/pttweb/pull/18) 的 patch，簡化安裝程序
 ```bash
 curl -L -o ../pr18.patch https://github.com/ptt/pttweb/pull/18/commits/3e79906808859ebd17e279b8c189a46a2f7821ef.patch
 git apply ../pr18.patch
