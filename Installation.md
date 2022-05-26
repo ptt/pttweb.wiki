@@ -4,25 +4,68 @@
 首先要安裝 go 版本最少要 1.11
 [install golang](https://www.google.com/search?q=ubuntu+install+golang)
 ```
-sudo apt install  build-essential golang-goprotobuf-dev
+sudo apt install build-essential golang libgrpc++-dev libgflags-dev protobuf-compiler-grpc
 ```
+
+## BBS 端
+- `pttbbs.conf`: 要啟用熱門看板功能
+```c
+#define HOTBOARDCACHE 128
+```
+- 要用 `ipcrm` 清掉 SHM 之後重新開站
+```bash
+sudo -iu bbsadm  ## 或是你取的 bbs system user id
+## 先 kill 掉相關程序
+pkill mbbsd
+pkill shmctl
+#pkill 剩下相關的....
+
+ipcs ## 確認 shm, sem key
+ipcrm -M 0x000004cc
+ipcrm -S 0x000007da
+```
+
 ## 環境變數
 需要在環境變數設置，可以寫在 .bashrc 裡面或是邊一時再手動加上環境變數
 ``` 
+sudo -iu webapp  ## webapp user, 可以跟 bbs/nginx user 不同
 export GO111MODULE=on
 export GOPATH=$HOME/go
+export PATH=${GOPATH}/bin:${PATH}
+```
+
+## 安裝 Golang 相依套件
+```
+go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.28
+go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.2
+```
+
+## 下載原始碼
+- 下載原始碼
+```bash
+git clone https://github.com/ptt/pttweb.git
+```
+- 採用 #18 的 patch，簡化安裝程序
+```bash
+curl -L -o ../pr18.patch https://github.com/ptt/pttweb/pull/18/commits/3e79906808859ebd17e279b8c189a46a2f7821ef.patch
+git apply ../pr18.patch
 ```
 
 ## 安裝
-> 注意：這裡不用下載原始碼，go 會自己去 github 抓
+照著 patch 過後的 README.md 指示安裝:
 ```
-go get -u github.com/ptt/pttweb
-go get -u google.golang.org/grpc
-go get -u github.com/golang/protobuf/{proto,protoc-gen-go}
-sudo make -C $GOPATH/pkg/mod/github.com/ptt/pttweb*/proto
-go get -u -t -f github.com/ptt/pttweb/...
+cd proto
+make
+../
+go build
 ```
 
-## 大功告成
-接下來就要去找 template file，這個 ptt 站方沒有公告我也沒有 QQ  
-參考 [https://wiki.gslin.org/index.php?title=PttWeb&variant=zh-tw](https://wiki.gslin.org/index.php?title=PttWeb&variant=zh-tw)
+## 安裝 template 和 `config.json`、其餘事項
+- template 請參考: <https://github.com/PichuChen/pttweb/tree/master/templates>
+- config.json 請參考: <https://github.com/chhsiao1981/imagepttweb/blob/main/docs/config.json.tmpl>
+- 仍有些細節要修改，to be documented，但大致上動得了，或是看錯誤訊息改一下 config 就能動的那種
+- 就跟其他 webapp 一樣，前面建議再掛個 nginx reverse proxy 擋一下
+
+## 參考資源 
+- [gslin wiki](https://wiki.gslin.org/index.php?title=PttWeb&variant=zh-tw)
+- [PichuChen's fork](https://github.com/Pichuchen/pttweb)
