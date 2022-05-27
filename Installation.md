@@ -19,7 +19,7 @@ sudo -iu bbsadm  ## 或是你取的 bbs system user id
 ## 先 kill 掉相關程序
 pkill mbbsd
 pkill shmctl
-#pkill 剩下相關的....
+#pkill 其它相關的....
 
 ipcs ## 確認 shm, sem key
 ipcrm -M 0x000004cc
@@ -27,7 +27,7 @@ ipcrm -S 0x000007da
 ```
 
 ## 環境變數
-需要在環境變數設定，可以寫在 .bashrc 裡面或是編譯時再手動加上環境變數
+需要在環境變數設定，可以寫在 .bashrc 裡面或是在編譯時再手動加上環境變數
 ``` bash
 sudo -iu webapp  ## webapp user, 可以跟 bbs/nginx user 不同
 export GO111MODULE=on
@@ -53,7 +53,7 @@ git apply ../pr18.patch
 ```
 
 ## 安裝
-照著 patch 過後的 README.md 指示安裝:
+按照 patch 過後的 README.md 指示安裝:
 ```bash
 cd proto
 make
@@ -61,7 +61,7 @@ make
 go build
 ```
 
-## 安裝 template 和 `config.json`、其餘事項
+## 建立 template 和 `config.json`與其它注意事項
 - template 請參考: <https://github.com/PichuChen/pttweb/tree/master/templates>
 - config.json 請參考: <https://github.com/chhsiao1981/imagepttweb/blob/main/docs/config.json.tmpl>
 - 執行命令: `./pttweb -conf config.json`
