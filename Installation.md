@@ -2,7 +2,7 @@
 ![](https://i.imgur.com/gH3hUjT.png)
 
 ## 相依
-首先要安裝 go 版本最少要 1.11
+首先要安裝 go，版本至少要 1.11：
 [install golang](https://www.google.com/search?q=ubuntu+install+golang)
 ```
 sudo apt install build-essential golang libgrpc++-dev libgflags-dev protobuf-compiler-grpc
@@ -27,7 +27,7 @@ ipcrm -S 0x000007da
 ```
 
 ## 環境變數
-需要在環境變數設置，可以寫在 .bashrc 裡面或是邊一時再手動加上環境變數
+需要在環境變數設定，可以寫在 .bashrc 裡面或是編譯時再手動加上環境變數
 ``` bash
 sudo -iu webapp  ## webapp user, 可以跟 bbs/nginx user 不同
 export GO111MODULE=on
@@ -46,7 +46,7 @@ go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.2
 ```bash
 git clone https://github.com/ptt/pttweb.git
 ```
-- 採用 [#18](https://github.com/ptt/pttweb/pull/18) 的 patch，簡化安裝程序
+- 套用 [#18](https://github.com/ptt/pttweb/pull/18) 的 patch，簡化安裝流程
 ```bash
 curl -L -o ../pr18.patch https://github.com/ptt/pttweb/pull/18/commits/3e79906808859ebd17e279b8c189a46a2f7821ef.patch
 git apply ../pr18.patch
@@ -64,7 +64,7 @@ go build
 ## 安裝 template 和 `config.json`、其餘事項
 - template 請參考: <https://github.com/PichuChen/pttweb/tree/master/templates>
 - config.json 請參考: <https://github.com/chhsiao1981/imagepttweb/blob/main/docs/config.json.tmpl>
-- 執行指令: `./pttweb -conf config.json`
+- 執行命令: `./pttweb -conf config.json`
 - 仍有些細節要修改，to be documented，但大致上動得了，或是看錯誤訊息改一下 config 就能動的那種
 - 就跟其他 webapp 一樣，前面建議再掛個 nginx reverse proxy 擋一下
 
