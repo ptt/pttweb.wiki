@@ -57,7 +57,7 @@ git apply ../pr18.patch
 ```bash
 cd proto
 make
-../
+cd ..
 go build
 ```
 
