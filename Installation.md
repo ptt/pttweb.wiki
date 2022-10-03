@@ -48,7 +48,6 @@ git clone https://github.com/ptt/pttweb.git
 ```
 - 套用 [#18](https://github.com/ptt/pttweb/pull/18) 的 patch，簡化安裝流程
 ```bash
-cd pttweb
 curl -L -o ../pr18.patch https://github.com/ptt/pttweb/pull/18/commits/3e79906808859ebd17e279b8c189a46a2f7821ef.patch
 git apply ../pr18.patch
 ```
